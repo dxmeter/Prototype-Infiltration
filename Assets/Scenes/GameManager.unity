@@ -2606,6 +2606,7 @@ GameObject:
   - component: {fileID: 675942249}
   - component: {fileID: 675942248}
   - component: {fileID: 675942247}
+  - component: {fileID: 675942251}
   m_Layer: 0
   m_Name: Porte_07
   m_TagString: Untagged
@@ -2706,6 +2707,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2056968201}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!114 &675942251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 675942246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18ccf7667e8da0a469f4dd562be08505, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  RequiredKeyCard: 1
 --- !u!1 &676233652
 GameObject:
   m_ObjectHideFlags: 0
@@ -2827,6 +2841,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 681750188}
+  - component: {fileID: 681750190}
+  - component: {fileID: 681750189}
   m_Layer: 0
   m_Name: Carte
   m_TagString: Untagged
@@ -2852,6 +2868,39 @@ Transform:
   - {fileID: 1846757531}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 30, z: 0}
+--- !u!114 &681750189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681750187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a74a948b5aac378478012cb69dae2363, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeyCard
+--- !u!65 &681750190
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681750187}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5, y: 1, z: 0.3}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &748831871
 GameObject:
   m_ObjectHideFlags: 0
@@ -6213,6 +6262,8 @@ GameObject:
   - component: {fileID: 1694834396}
   - component: {fileID: 1694834399}
   - component: {fileID: 1694834400}
+  - component: {fileID: 1694834402}
+  - component: {fileID: 1694834401}
   m_Layer: 0
   m_Name: SM_Player
   m_TagString: Untagged
@@ -6357,6 +6408,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ControleurTopdownTwo
   _speed: 3
   _rotationSpeed: 100
+--- !u!114 &1694834401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694834394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 887eb690c9b27804ab31c0ba192f915b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+--- !u!114 &1694834402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694834394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c025e8c6fb467b46a38e7347e1099ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaction
 --- !u!1 &1708191231
 GameObject:
   m_ObjectHideFlags: 0

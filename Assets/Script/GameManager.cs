@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -55,5 +57,20 @@ public class GameManager : MonoBehaviour
         State = GameState.Victory;
         Debug.Log("Victoire!");
         onVictory?.Invoke();
+    }
+
+    public void RestartGame()
+    {
+        Debug.Log("Restart cliqué !");
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    private void Update()
+    {
+        if (State == GameState.Playing) return;
+        if (Keyboard.current.rKey.wasPressedThisFrame)
+            RestartGame();
     }
 }

@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class GameUI : MonoBehaviour
 {
+    [SerializeField] private GameObject _startText;
     [SerializeField] private GameObject _victoryPanel;
     [SerializeField] private GameObject _defeatPanel;
     [SerializeField] private GameObject _goalText;
@@ -11,6 +12,16 @@ public class GameUI : MonoBehaviour
         _victoryPanel.SetActive(false);
         _defeatPanel.SetActive(false);
         _goalText.SetActive(false);
+    }
+
+    private void Start()
+    {
+        Invoke(nameof(HideStartText), 4f);
+    }
+
+    public void HideStartText()
+    {
+        _startText.SetActive(false);
     }
 
     public void ShowVictory()

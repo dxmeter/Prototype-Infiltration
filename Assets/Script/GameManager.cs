@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine.Events;
 
 public class GameManager : MonoBehaviour
 {
@@ -18,6 +19,10 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private List<Objective> _requiredObjectives;
 
+    public UnityEvent onVictory;
+    public UnityEvent onDefeat;
+    public UnityEvent onObjectivesMissing;
+
     private void Start()
     {
         State = GameState.Playing;
@@ -30,6 +35,7 @@ public class GameManager : MonoBehaviour
 
         State = GameState.Defeat;
         Debug.Log("Défaite!");
+        onDefeat?.Invoke();
     }
 
     public void OnExtractionReached()
@@ -42,10 +48,12 @@ public class GameManager : MonoBehaviour
         if (_requiredObjectives.Count == 0 || _requiredObjectives.Any(o => !o.IsCompleted))
         {
             Debug.Log("Objectif non terminé!");
+            onObjectivesMissing?.Invoke();
             return;
         }
 
         State = GameState.Victory;
         Debug.Log("Victoire!");
+        onVictory?.Invoke();
     }
 }

@@ -8,11 +8,10 @@ public class Objective : MonoBehaviour
 
     public void Complete()
     {
-
         if (IsCompleted)
             return;
 
         IsCompleted = true;
-        Debug.Log("Objectif terminé!");
+        Debug.Log("Objectif terminé : " + name);
     }
 }

@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class KeyCard : MonoBehaviour, IInteractable
 {
+    // clé récupérée pour bloquer une porte 
+
     public bool canInteract(GameObject interactor)
     {
         return true;

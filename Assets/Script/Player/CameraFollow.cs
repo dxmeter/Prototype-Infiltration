@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    [SerializeField] private Vector3 _position = new Vector3(0f ,7f ,-5f);
+    [SerializeField] private Vector3 _position = new Vector3(0f ,10f ,-5f);
     [SerializeField] private Transform _player;
     [SerializeField] private float _smoothTime = 0.10f;
 

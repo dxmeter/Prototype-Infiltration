@@ -5,7 +5,6 @@ using UnityEngine.AI;
 public class GuardPatrolState : GuardBaseState
 {
     private float _timer = 0;
-    private float _breakDuration = 3f;
     private Transform _currentWaypoint;
 
     public GuardPatrolState(GuardController guard) : base(guard)
@@ -24,10 +23,16 @@ public class GuardPatrolState : GuardBaseState
 
     public override void Tick()
     {
+        if (Guard.CanSeeTarget())
+        {
+            Guard.SwitchToAlert();
+            return;
+        }
+
         if (Guard.HasReachedCurrentDestination() == true)
         {
             _timer += Time.deltaTime;
-            if (_timer >= _breakDuration)
+            if (_timer >= Guard.WaypointWaitTime)
             {
                 Guard.AdvanceToNextWaypoint();
                 _timer = 0;
@@ -35,16 +40,15 @@ public class GuardPatrolState : GuardBaseState
                 _currentWaypoint = Guard.GetCurrentWaypoint();
                 if (_currentWaypoint == null)
                     return;
+
+                Guard.MoveTo(_currentWaypoint.position);
+
             }
         }
-
-        if (Guard.CanSeeTarget())
-            Guard.IsTargetInAttackRange();
-        else
-            Guard.HasLostTargetTimeout();
     }
 
     public override void Exit()
     {
+        _timer = 0;
     }
 }

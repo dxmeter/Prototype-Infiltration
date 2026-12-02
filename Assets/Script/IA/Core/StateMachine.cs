@@ -20,6 +20,10 @@ public sealed class StateMachine
 
     public void Tick() => CurrentState?.Tick();
 
+    public void Initialize(IState first) => ChangeState(first);
+
+    public void Update() => Tick();
+
     public void Stop()
     {
         CurrentState?.Exit();

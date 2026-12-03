@@ -31,8 +31,8 @@ Material:
     - _Smoothness: 0
     - _WorkflowMode: 0
     m_Colors:
-    - _BaseColor: {r: 0.47843137, g: 0.2901961, b: 0.41960785, a: 1}
-    - _Color: {r: 0.47843128, g: 0.29019606, b: 0.41960782, a: 1}
+    - _BaseColor: {r: 0.47843137, g: 0.2901961, b: 0.29137537, a: 1}
+    - _Color: {r: 0.47843128, g: 0.29019606, b: 0.29137534, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &5195460752036202325

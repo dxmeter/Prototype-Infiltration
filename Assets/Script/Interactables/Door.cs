@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class Door : MonoBehaviour, IInteractable
 {
-    // la porte doit être débloqué à l'aide d'une clé, valabe une fois par porte
+    // la porte doit être débloquée à l'aide d'une clé, valable une fois par porte
 
-    [SerializeField] private int RequiredKeyCard = 1;
+    private int RequiredKeyCard = 1;
     private bool _isOpen;
 
     public bool canInteract(GameObject interactor)

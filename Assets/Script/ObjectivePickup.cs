@@ -6,15 +6,14 @@ public class ObjectivePickup : MonoBehaviour
 
     private Objective _objective;
 
-    void Awake()
+    private void Awake()
     {
         _objective = GetComponent<Objective>();
     }
 
-    public void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag("Player"))
-            return;
+        if (!other.CompareTag("Player")) return;
 
         _objective.Complete();
         gameObject.SetActive(false);
